@@ -1,0 +1,23 @@
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+
+class Solution:
+    def kthSmallest(self, root: Optional[TreeNode], k: int) -> int:
+        order = []
+        def dfs(root):
+            nonlocal order
+            nonlocal k
+            if len(order) < k:
+                if root is None:
+                    return
+                
+                dfs(root.left)
+                order.append(root.val)
+                dfs(root.right)
+
+        dfs(root)
+        return order[k-1]
